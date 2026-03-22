@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>HS CABEÇA ELITE</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; touch-action:none; -webkit-user-select:none; }
+        body { background:#000; color:#fff; font-family:sans-serif; height:100vh; display:flex; align-items:center; justify-content:center; }
+        .panel { width:90%; max-width:350px; border:1px solid #f00; border-radius:20px; padding:30px; text-align:center; box-shadow:0 0 30px rgba(255,0,0,0.2); background:rgba(10,10,10,0.9); }
+        h1 { font-size:1.2rem; letter-spacing:2px; margin-bottom:20px; color:#f00; }
+        .pct { font-size:3rem; font-weight:900; margin:10px 0; text-shadow:0 0 10px #f00; }
+        .bar { width:100%; height:4px; background:#111; border-radius:5px; overflow:hidden; }
+        .fill { width:0%; height:100%; background:#f00; box-shadow:0 0 10px #f00; transition:width 0.1s; }
+        .map { text-align:left; font-size:0.7rem; color:#555; margin-top:20px; line-height:1.7; border-top:1px solid #222; padding-top:15px; }
+        span { color:#f00; font-weight:bold; }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <h1>HS CABEÇA V3</h1>
+        <div class="pct" id="p">0%</div>
+        <div class="bar"><div class="fill" id="f"></div></div>
+        <div class="map">
+            • MAPEAMENTO: <span>EIXO-Y DINÂMICO</span><br>
+            • ENGINE: <span>STICKY HEAD ATIVO</span><br>
+            • DISPOSITIVO: <span>IPHONE 14</span><br>
+            • STATUS: <span id="s">INJETANDO...</span>
+        </div>
+    </div>
+    <script type="module" src="enginebundle.js"></script>
+    <script>
+        if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+        let c=0; const i=setInterval(()=>{
+            c+=Math.floor(Math.random()*3)+1;
+            if(c>=100){ c=100; clearInterval(i); 
+                document.getElementById('s').innerText="HS ATIVADO";
+                document.getElementById('s').style.color="#0f0";
+            }
+            document.getElementById('f').style.width=c+"%";
+            document.getElementById('p').innerText=c+"%";
+        },60);
+    </script>
+</body>
+</html>

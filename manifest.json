@@ -1,0 +1,13 @@
+{
+  "short_name": "HS_ELITE",
+  "name": "HS Cabeça Elite - Davi",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#ff0000",
+  "icons": [{
+    "src": "https://cdn-icons-png.flaticon.com/512/771/771210.png",
+    "sizes": "512x512",
+    "type": "image/png"
+  }]
+}
